@@ -5,7 +5,7 @@ import type { AppDispatch, RootState } from '../store';
 import { Button } from '../components/common/Button';
 import { InputField } from '../components/common/InputField';
 import { SocialButton } from '../components/common/SocialButton';
-import { OTPVerificationModal } from '../components/common/OTPVerificationModal';
+import { OTPVerificationModalNew as OTPVerificationModal } from '../components/common/OTPVerificationModalNew';
 import authService from '../services/authService';
 import {
   signupStart,
@@ -224,7 +224,7 @@ export const SignupPage = () => {
             {signupMethod === 'mobile' && (
               <>
                 <div className="flex gap-2">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <InputField
                       label="Region"
                       type="text"
@@ -362,7 +362,7 @@ export const SignupPage = () => {
         onClose={() => setShowOTPModal(false)}
         email={otpEmail || formData.email || formData.mobileNumber}
         onSubmit={handleOTPVerification}
-        onResendOTP={async () => {
+        onResend={async () => {
           if (userId) {
             await authService.resendOTP(userId);
           }
